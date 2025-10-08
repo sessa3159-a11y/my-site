@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Music Yehia</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLIcDpPeh5rmFTcE7NSzW6ClMpOwFQSBI606tZxRjdNQE8YeqiiELpK9I&s")  no-repeat center center fixed;
+        background-size: cover;
+        color: white;
+        text-align: center;
+    }
+
+    header {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 20px;
+        font-size: 2em;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    }
+
+    .player {
+        margin: 40px auto;
+        width: 320px;
+        background: rgba(0,0,0,0.7);
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    }
+
+    .cover img {
+        width: 100%;
+        border-radius: 10px;
+    }
+
+    audio {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .playlist {
+        margin: 30px auto;
+        width: 80%;
+        max-width: 600px;
+        background: rgba(0,0,0,0.6);
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    .song {
+        padding: 10px;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+        transition: 0.3s;
+    }
+
+    .song:hover {
+        background: rgba(255,255,255,0.1);
+    }
+
+    .active {
+        background: rgba(255,255,255,0.2);
+        font-weight: bold;
+        color: #ffcc00;
+    }
+
+    footer {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #ccc;
+    }
+</style>
+</head>
+<body>
+
+<header>🎵 Music Yehia 🎶</header>
+
+<div class="player">
+    <div class="cover">
+        <img id="cover" src="https://picsum.photos/400?random=1" alt="cover">
+    </div>
+    <audio id="audio" controls autoplay>
+        <source src="summertime.mp3" type="audio/mpeg">
+        متصفحك لا يدعم تشغيل الصوت.
+    </audio>
+</div>
+
+<div class="playlist" id="playlist">
+    <div class="song active" data-src="summertime.mp3" data-cover="https://picsum.photos/400?random=1">أغنية 1</div>
+    <div class="song" data-src="Lyalena-MaTb3aa.Com.mp3" data-cover="https://picsum.photos/400?random=2">أغنية 2</div>
+    <div class="song" data-src="Hekayty.M3.Elzman-MaTb3aa.Com.mp3" data-cover="https://picsum.photos/400?random=3">أغنية 3</div>
+    <div class="song" data-src="bsrah w atoh .mp3" data-cover="https://picsum.photos/400?random=4">أغنية 4</div>
+    <div class="song" data-src="Billie Eilish - WILDFLOWER (Official Lyric Video).mp3" data-cover="https://picsum.photos/400?random=5">أغنية 5</div>
+    <div class="song" data-src="At The Cinema Door - Amir Eid _ ENG Lyrics _ على باب السيما - أمير عيد.mp3" data-cover="https://picsum.photos/400?random=6">أغنية 6</div>
+    <div class="song" data-src="2al.Eh.Bys2lony-MaTb3aa.Com.mp3" data-cover="https://picsum.photos/400?random=7">أغنية 7</div>
+    <div class="song" data-src="_JONY & Emin _ камин __ الدكريات تحترق  (مُترجمة).mp3" data-cover="https://picsum.photos/400?random=8">أغنية 8</div>
+</div>
+
+<footer>© 2025 Music Yehia | All rights reserved 🎧</footer>
+
+<script>
+const songs = document.querySelectorAll('.song');
+const audio = document.getElementById('audio');
+const cover = document.getElementById('cover');
+
+songs.forEach(song => {
+    song.addEventListener('click', () => {
+        songs.forEach(s => s.classList.remove('active'));
+        song.classList.add('active');
+        audio.src = song.getAttribute('data-src');
+        cover.src = song.getAttribute('data-cover');
+        audio.play();
+    });
+});
+</script>
+
+</body>
+</html>
